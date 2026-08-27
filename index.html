@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Man's Sky - 浏览器版</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 主菜单 -->
+  <div id="main-menu" class="overlay">
+    <h1>NO MAN'S SKY</h1>
+    <p class="subtitle">WEB EDITION</p>
+    <div class="menu-buttons">
+      <button id="btn-new-game" class="menu-btn">开始探索</button>
+      <button id="btn-continue" class="menu-btn" disabled>继续探索</button>
+    </div>
+    <div class="controls-help">
+      <div>WASD 移动 · 空格 跳跃 · Shift 冲刺 · 鼠标 视角</div>
+      <div>E 采集/放置 · Tab 背包 · C 合成 · M 跃迁</div>
+      <div>B 基地 · V 切视角 · ESC 暂停</div>
+    </div>
+  </div>
+
+  <!-- 暂停菜单 -->
+  <div id="pause-menu" class="overlay hidden">
+    <h1>暂停</h1>
+    <div class="menu-buttons">
+      <button id="btn-resume" class="menu-btn">继续</button>
+      <button id="btn-save" class="menu-btn">保存</button>
+      <button id="btn-quit" class="menu-btn">保存并返回主菜单</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair">+</div>
+
+    <div id="objective-box">
+      <div id="objective-title">目标</div>
+      <div id="objective-text">采集 5 单位矿物</div>
+    </div>
+
+    <div id="planet-box">
+      <div id="planet-name">?????</div>
+      <div id="planet-env" class="dim">行星环境</div>
+    </div>
+
+    <div id="suit-bars">
+      <div class="bar-wrap"><div class="bar-label">护盾</div><div class="bar"><div id="bar-shield" class="bar-fill shield"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label">燃料</div><div class="bar"><div id="bar-fuel" class="bar-fill fuel"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label">单元</div><div class="bar"><div id="bar-fuelcell" class="bar-fill fuelcell"></div></div></div>
+    </div>
+
+    <div id="resource-row"></div>
+
+    <div id="hint-box" class="hidden"></div>
+    <div id="toast-box"></div>
+    <div id="coords-box"></div>
+  </div>
+
+  <!-- 背包/合成面板 -->
+  <div id="inv-panel" class="panel hidden">
+    <div class="panel-tabs">
+      <button class="tab active" data-tab="inventory">背包</button>
+      <button class="tab" data-tab="crafting">合成</button>
+    </div>
+    <div id="tab-inventory" class="tab-content"><div id="inv-grid"></div></div>
+    <div id="tab-crafting" class="tab-content hidden"><div id="craft-list"></div></div>
+    <div class="panel-footer">TAB 背包 · C 合成 · ESC 关闭</div>
+  </div>
+
+  <!-- 跃迁面板 -->
+  <div id="travel-panel" class="panel hidden">
+    <h2>星际跳跃</h2>
+    <div id="travel-list"></div>
+    <div id="travel-info">选择目标行星进行跃迁</div>
+    <div class="panel-footer">M / ESC 关闭</div>
+  </div>
+
+  <!-- 基地面板 -->
+  <div id="base-panel" class="panel hidden">
+    <h2>基地建造</h2>
+    <div id="base-list"></div>
+    <div class="panel-footer">B 关闭 · 选中后按 E 放置在地面</div>
+  </div>
+
+  <!-- 特效覆盖 -->
+  <div id="warp-cover"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/world/chunk.js"></script>
+  <script src="js/entity/player.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/systems/particles.js"></script>
+  <script src="js/systems/crafting.js"></script>
+  <script src="js/systems/collecting.js"></script>
+  <script src="js/systems/base.js"></script>
+  <script src="js/systems/travel.js"></script>
+  <script src="js/systems/save.js"></script>
+  <script src="js/ui/sfx.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/panels.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
