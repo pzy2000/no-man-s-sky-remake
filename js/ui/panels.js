@@ -12,6 +12,16 @@ NMS._panel = (function () {
     openPanel = id;
   }
 
+  function close(force) {
+    if (!force && !openPanel) return;
+    ALL.forEach(id => $(id).classList.add('hidden'));
+    openPanel = null;
+    if (window.__G) {
+      window.__G.baseModeActive = false;
+      window.__G.baseSystem.removeGhost();
+    }
+  }
+
   function renderInventory() {
     const grid = $('inv-grid');
     grid.innerHTML = '';
@@ -142,15 +152,7 @@ NMS._panel = (function () {
   return {
     panelOpen: () => openPanel,
 
-    close(force) {
-      if (!force && !openPanel) return;
-      ALL.forEach(id => $(id).classList.add('hidden'));
-      openPanel = null;
-      if (window.__G) {
-        window.__G.baseModeActive = false;
-        window.__G.baseSystem.removeGhost();
-      }
-    },
+    close(force) { close(force); },
 
     toggleInventory(tab) {
       if (openPanel === 'inv-panel') { this.close(true); return; }
