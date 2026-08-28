@@ -1,5 +1,5 @@
 // 基地建造
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.makeBaseMesh = function (type) {
   const g = new THREE.Group();
@@ -10,7 +10,7 @@ NMS.makeBaseMesh = function (type) {
     pole.position.y = 1.1;
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), new THREE.MeshStandardMaterial({ color: 0xfff4c8, emissive: 0xffe8a0, emissiveIntensity: 1.2 }));
     head.position.y = 2.25;
-    const light = new THREE.PointLight(0xffe8a0, 1.2, 14);
+    const light = new THREE.PointLight(0xffe8a0, 30, 14);
     light.position.y = 2.4;
     g.add(pole, head, light);
   } else if (type === 'storage') {

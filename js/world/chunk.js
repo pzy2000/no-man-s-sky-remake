@@ -1,5 +1,5 @@
 // 分块世界生成：噪声地形 + 矿物 + 植物
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 (function () {
   const HEIGHT_SCALE = 26;

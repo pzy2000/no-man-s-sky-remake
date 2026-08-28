@@ -1,5 +1,5 @@
 // 粒子效果
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.Particles = class {
   constructor(scene) {

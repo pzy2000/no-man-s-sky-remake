@@ -1,5 +1,5 @@
 // 输入管理：键盘 + 鼠标
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.Input = class {
   constructor(canvas) {

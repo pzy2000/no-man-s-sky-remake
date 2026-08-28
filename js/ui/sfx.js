@@ -1,5 +1,5 @@
 // 简易音效（WebAudio 合成，无需外部文件）
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.Sfx = (function () {
   let ctx = null;

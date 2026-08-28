@@ -1,5 +1,5 @@
 // 面板 UI：背包 / 合成 / 跃迁 / 基地
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS._panel = (function () {
   const $ = (id) => document.getElementById(id);

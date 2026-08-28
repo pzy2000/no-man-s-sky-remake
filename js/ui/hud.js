@@ -1,5 +1,5 @@
 // HUD 更新
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 const $ = (id) => document.getElementById(id);
 

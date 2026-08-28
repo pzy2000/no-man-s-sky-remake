@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>No Man's Sky - 浏览器版</title>
   <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
@@ -106,6 +111,7 @@
   <script src="js/ui/sfx.js"></script>
   <script src="js/ui/hud.js"></script>
   <script src="js/ui/panels.js"></script>
-  <script src="js/main.js"></script>
+  <!-- main.js 为 ES Module：Three.js r160 使用模块化构建，需通过本地 http 服务器打开 -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

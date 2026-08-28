@@ -1,5 +1,5 @@
 // 全局配置常量
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 // 轻量 toast（由 HUD 模块注入实现）
 NMS._toastFn = null;

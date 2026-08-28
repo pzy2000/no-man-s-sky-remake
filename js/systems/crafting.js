@@ -1,5 +1,5 @@
 // 合成逻辑
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.canCraft = function (recipe, state) {
   if (recipe.id === 'thruster_up' && state.thrusterUpgraded) return false;

@@ -4,19 +4,15 @@
 
 ## 运行方法
 
-**方法 A —— 直接打开（推荐）**
-双击 `index.html`，或在浏览器地址栏输入：
-```
-file:///你的路径/no man's sky/index.html
-```
-> 依赖 CDN 加载 Three.js，需联网。
+Three.js r160 使用 ES Module 构建，必须通过本地 http 服务器打开（`file://` 直接双击已不再可用）：
 
-**方法 B —— 本地静态服务器**
 ```bash
 cd "no man's sky"
 python3 -m http.server 8765
 # 浏览器打开 http://localhost:8765
 ```
+
+> Three.js 通过 CDN 加载，需联网。
 
 ## 操作
 | 按键 | 功能 |
@@ -35,7 +31,6 @@ python3 -m http.server 8765
 | `ESC` | 暂停 / 关闭面板 |
 
 > 鼠标被锁定到窗口后才能正常转向；按 `ESC` 或点击窗口可释放。
-> `file://` 打开时 Pointer Lock 可能受限——不影响键盘移动与点击操作。
 
 ## 玩法循环
 1. **探索**：行星由噪声实时生成 32×32 块，含海洋、山脊、雪顶、植被与 5 类矿物。
@@ -61,7 +56,7 @@ js/ui/*               音效、HUD、面板
 ```
 
 ## 技术要点
-- 仅依赖 Three.js（`three@0.134`，UMD）。
+- 仅依赖 Three.js（`three@0.160`，ES Module，需 http 服务器）。
 - 无限分块加载：按玩家坐标 5 格半径流式生成、超距卸载。
 - 高度场由 `fBm` 噪声 + 山脊噪声混合，颜色按高度/坡度/雪线渐变。
 - 全客户端，无构建步骤；逻辑模块以 `NMS` 命名空间组织。

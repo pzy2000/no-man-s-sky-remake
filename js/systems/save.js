@@ -1,5 +1,5 @@
 // 存档
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.saveGame = function (G) {
   const data = {

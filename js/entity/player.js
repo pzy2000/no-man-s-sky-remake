@@ -1,5 +1,5 @@
 // 玩家：模型 + 移动 + 跳跃 + 相机
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.Player = class {
   constructor(scene, world) {
@@ -46,8 +46,8 @@ NMS.Player = class {
     const suitMat = new THREE.MeshStandardMaterial({ color: suit, roughness: 0.6 });
     const accentMat = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.7 });
 
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.75, 12), suitMat);
-    torso.position.y = 1.0; torso.scale.z = 0.72;
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.55, 6, 14), suitMat);
+    torso.position.y = 1.02; torso.scale.z = 0.72;
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 14, 12), suitMat);
     head.position.y = 1.62;
     const visor = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), new THREE.MeshStandardMaterial({
@@ -56,15 +56,27 @@ NMS.Player = class {
     visor.position.set(0, 1.63, -0.09);
     visor.scale.set(1, 0.75, 0.8);
     // arms
-    const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.55, 8), suitMat);
-    armL.position.set(-0.4, 1.0, 0);
-    const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.55, 8), suitMat);
-    armR.position.set(0.4, 1.0, 0);
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.105, 10, 8), accentMat);
+    const armGeo = new THREE.CapsuleGeometry(0.08, 0.42, 4, 10);
+    armGeo.translate(0, -0.31, 0);
+    const armL = new THREE.Mesh(armGeo, suitMat);
+    armL.position.set(-0.39, 1.48, 0);
+    armL.add(shoulder);
+    const shoulderR = new THREE.Mesh(new THREE.SphereGeometry(0.105, 10, 8), accentMat);
+    const armGeo2 = new THREE.CapsuleGeometry(0.08, 0.42, 4, 10);
+    armGeo2.translate(0, -0.31, 0);
+    const armR = new THREE.Mesh(armGeo2, suitMat);
+    armR.position.set(0.39, 1.48, 0);
+    armR.add(shoulderR);
     // legs
-    const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 0.66, 8), accentMat);
-    legL.position.set(-0.16, 0.33, 0);
-    const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 0.66, 8), accentMat);
-    legR.position.set(0.16, 0.33, 0);
+    const legGeo = new THREE.CapsuleGeometry(0.11, 0.5, 4, 10);
+    legGeo.translate(0, -0.35, 0);
+    const legL = new THREE.Mesh(legGeo, accentMat);
+    legL.position.set(-0.16, 0.68, 0);
+    const legGeo2 = new THREE.CapsuleGeometry(0.11, 0.5, 4, 10);
+    legGeo2.translate(0, -0.35, 0);
+    const legR = new THREE.Mesh(legGeo2, accentMat);
+    legR.position.set(0.16, 0.68, 0);
     // 背包（局部 -Z = 前方，背包在 +Z）
     const pack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.5, 0.22), new THREE.MeshStandardMaterial({ color: 0x55626e, roughness: 0.5, metalness: 0.4 }));
     pack.position.set(0, 1.05, 0.32);
@@ -115,7 +127,7 @@ NMS.Player = class {
 
     // 推进器动画
     this.thrusterTimer = Math.max(0, this.thrusterTimer - dt);
-    this.thrusterGlow.intensity = this.thrusterTimer * 22;
+    this.thrusterGlow.intensity = this.thrusterTimer * 60;
     this.thrusterParticles.visible = this.thrusterTimer > 0;
     if (this.thrusterTimer > 0) {
       const attr = this.thrusterParticles.geometry.attributes.position;

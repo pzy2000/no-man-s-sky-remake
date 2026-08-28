@@ -1,5 +1,5 @@
 // 种子随机数 + 值噪声 + fBm
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.mulberry32 = function (seed) {
   let a = seed >>> 0;

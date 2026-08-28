@@ -1,5 +1,5 @@
 // 采集系统
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.Collecting = class {
   constructor(scene, camera, player, world) {

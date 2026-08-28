@@ -1,5 +1,5 @@
 // 星际跃迁
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.Travel = class {
   constructor() {

@@ -1,4 +1,8 @@
 // 主入口：场景 / 行星构建 / 主循环 / 菜单
+import * as THREE from 'three';
+
+window.THREE = THREE;
+
 (function () {
   const canvas = document.getElementById('game-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -29,9 +33,9 @@
       if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose());
     }
 
-    const amb = new THREE.HemisphereLight(b.amb, b.rock2, 0.95);
+    const amb = new THREE.HemisphereLight(b.amb, b.rock2, 1.1);
     amb.userData = { isAmbient: true };
-    const key = new THREE.DirectionalLight(0xffffff, 1.05);
+    const key = new THREE.DirectionalLight(0xfff2dd, 2.6);
     key.position.set(120, 190, 80);
     key.userData = { isKey: true };
     scene.add(amb);

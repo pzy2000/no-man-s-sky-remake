@@ -1,5 +1,5 @@
 // 游戏状态：资源、护盾、燃料、升级
-const NMS = window.NMS = window.NMS || {};
+var NMS = window.NMS = window.NMS || {};
 
 NMS.GameState = class {
   constructor() { this.reset(); }
